@@ -21,7 +21,7 @@ const forbiddenAlg3 = [
 document.getElementById('checkButton').addEventListener('click', async () => {
     const fileInput = document.getElementById('imageInput');
     if (fileInput.files.length === 0) {
-        alert("Selecteer of maak eerst een foto van het etiket.");
+        alert("Selecteer of upload eerst een foto van het etiket.");
         return;
     }
 
