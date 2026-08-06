@@ -10,9 +10,10 @@
 <body>
     <div class="container">
         <h1>Allergieën Check</h1>
-        <p>Upload of maak een foto van de voor- of achterkant van een product:</p>
+        <p>Maak een foto of kies een afbeelding van je etiket:</p>
         
-        <input type="file" id="imageInput" accept="image/*" capture="environment">
+        <!-- Zonder 'capture' dwing je de camera niet direct open, waardoor je op mobiel kunt kiezen tussen 'Maak foto' en 'Bestand kiezen/uploaden' -->
+        <input type="file" id="imageInput" accept="image/*">
         <br>
         <button id="checkButton">Controleer Product</button>
         
