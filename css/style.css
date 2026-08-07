@@ -30,12 +30,6 @@ p {
     margin-bottom: 15px;
 }
 
-.button-group {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
 input[type="file"] {
     display: none;
 }
@@ -53,13 +47,6 @@ input[type="file"] {
 
 .custom-file-upload:hover {
     background-color: #d4d4d4;
-}
-
-#imagePreview {
-    max-width: 100px;
-    height: auto;
-    border: 1px solid #cccccc;
-    margin-bottom: 15px;
 }
 
 .result-box {
