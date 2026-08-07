@@ -6,7 +6,7 @@ fileInput.addEventListener('change', function(event) {
     const file = event.target.files[0];
     if (file) {
         analyseerProduct();
-        event.target.value = ""; // Reset zodat je dezelfde foto opnieuw kunt kiezen
+        event.target.value = ""; // Reset zodat dezelfde foto opnieuw gekozen kan worden
     }
 });
 
