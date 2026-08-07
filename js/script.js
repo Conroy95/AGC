@@ -1,30 +1,25 @@
-const captureBtn = document.getElementById('captureBtn');
 const fileInput = document.getElementById('fileInput');
 const imagePreview = document.getElementById('imagePreview');
-const previewContainer = document.getElementById('previewContainer');
-const checkBtn = document.getElementById('checkBtn');
 const resultContainer = document.getElementById('resultContainer');
 const output = document.getElementById('output');
 
-captureBtn.addEventListener('click', () => {
-    fileInput.click();
-});
-
-fileInput.addEventListener('change', (event) => {
+fileInput.addEventListener('change', function(event) {
     const file = event.target.files[0];
     if (file) {
         const reader = new FileReader();
-        reader.onload = (e) => {
+        reader.onload = function(e) {
             imagePreview.src = e.target.result;
-            previewContainer.style.display = 'block';
-            resultContainer.style.display = 'none';
+            imagePreview.style.display = 'block';
+            
+            // Hier zou de logica komen om de foto te analyseren
+            toonResultaatVoorbeeld();
         };
         reader.readAsDataURL(file);
     }
 });
 
-checkBtn.addEventListener('click', () => {
-    // Voorbeeld output format op basis van jouw regels:
+function toonResultaatVoorbeeld() {
+    resultContainer.style.display = 'block';
     output.innerHTML = `
 🔴Niet gebruiken
 [Voorbeeld Product]
@@ -38,5 +33,4 @@ Allergie 2 (Isothiazolinonen): Niet-aanwezig.
 Allergie 3 (Wolalcoholen / Lanoline): Niet-aanwezig.
 ==== Allergieën Gecheckt: ====
     `;
-    resultContainer.style.display = 'block';
-});
+}
