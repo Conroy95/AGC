@@ -6,14 +6,14 @@ fileInput.addEventListener('change', function(event) {
     const file = event.target.files[0];
     if (file) {
         analyseerProduct();
-        event.target.value = ""; // Reset zodat dezelfde foto opnieuw gekozen kan worden
+        event.target.value = ""; // Reset zodat je dezelfde foto opnieuw kunt kiezen
     }
 });
 
 function analyseerProduct() {
     resultContainer.style.display = 'block';
     
-    // Voorbeeldstatus (willekeurig gekozen ter demonstratie van de 3 statussen)
+    // Willekeurige status ter demonstratie
     const statussen = [
         { symbool: '🟢 Wel gebruiken', uitleg: 'Geen verboden stoffen gevonden in dit product.' },
         { symbool: '🔴 Niet gebruiken', uitleg: 'Dit product bevat een verboden stof uit jouw lijst.' },
