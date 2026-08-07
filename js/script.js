@@ -11,25 +11,31 @@ fileInput.addEventListener('change', function(event) {
             imagePreview.src = e.target.result;
             imagePreview.style.display = 'block';
             
-            // Hier zou de daadwerkelijke analyse plaatsvinden.
-            // Voor nu kies ik een willekeurige status om te tonen hoe het werkt:
-            toonResultaat('twijfel'); 
+            // Simuleer een nieuwe controle elke keer
+            analyseerProduct();
         };
         reader.readAsDataURL(file);
+        
+        // Zorg dat de input wordt gereset zodat je dezelfde foto opnieuw kunt kiezen
+        event.target.value = ""; 
     }
 });
 
-function toonResultaat(status) {
+function analyseerProduct() {
     resultContainer.style.display = 'block';
+    
+    // Willekeurige status voor demonstratie - vervang dit later door jouw AI logica
+    const statussen = ['wel', 'niet', 'twijfel'];
+    const gekozenStatus = statussen[Math.floor(Math.random() * statussen.length)];
+    
     let content = "";
-
-    if (status === 'wel') {
-        content = `🟢Wel gebruiken\n[Naam van het product]\n\nUitleg:\nGeen allergenen gevonden in de ingrediëntenlijst.`;
-    } else if (status === 'niet') {
-        content = `🔴Niet gebruiken\n[Naam van het product]\n\nUitleg:\nDit product bevat een stof uit jouw verboden lijst.`;
+    if (gekozenStatus === 'wel') {
+        content = `🟢Wel gebruiken\n[Product Naam]\n\nUitleg:\nGeen allergenen gevonden.`;
+    } else if (gekozenStatus === 'niet') {
+        content = `🔴Niet gebruiken\n[Product Naam]\n\nUitleg:\nBevat een verboden stof.`;
     } else {
-        content = `🟠Twijfelgeval\n[Naam van het product]\n\nUitleg:\nDe ingrediëntenlijst is onduidelijk of bevat stoffen die nader onderzoek vereisen.`;
+        content = `🟠Twijfelgeval\n[Product Naam]\n\nUitleg:\nIngrediëntenlijst onduidelijk.`;
     }
 
-    output.innerHTML = `${content}\n\n==== Allergieën Nakijken: ====\nAllergie 1 (Methyldibromoglutonitrile): [Status]\nAllergie 2 (Isothiazolinonen): [Status]\nAllergie 3 (Wolalcoholen / Lanoline): [Status]\n==== Allergieën Gecheckt: ====`;
+    output.innerHTML = `${content}\n\n==== Allergieën Nakijken: ====\nAllergie 1 (Methyldibromoglutonitrile): ${gekozenStatus === 'niet' ? 'Wel-aanwezig' : 'Niet-aanwezig'}\nAllergie 2 (Isothiazolinonen): Niet-aanwezig\nAllergie 3 (Wolalcoholen / Lanoline): Niet-aanwezig\n==== Allergieën Gecheckt: ====`;
 }
