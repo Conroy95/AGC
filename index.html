@@ -17,21 +17,11 @@
 <body>
     <div class="container">
         <h1>AGC - Product Checker</h1>
-        <p>Maak een foto met je camera of kies een bestand vanaf je apparaat.</p>
+        <p>Klik op de knop om een foto te maken of te kiezen.</p>
         
-        <!-- Twee afzonderlijke knoppen voor maken en uploaden -->
-        <div class="button-group">
-            <label for="cameraInput" class="custom-file-upload">📸 Foto Maken</label>
-            <input type="file" id="cameraInput" accept="image/*" capture="environment">
-
-            <label for="uploadInput" class="custom-file-upload">📂 Foto Uploaden</label>
-            <input type="file" id="uploadInput" accept="image/*">
-        </div>
-
-        <!-- Kleine preview optioneel of weggelaten, hier heel compact -->
-        <div id="previewContainer" style="display:none;">
-            <img id="imagePreview" alt="Preview">
-        </div>
+        <!-- Één enkele knop die het systeemmenu opent -->
+        <label for="fileInput" class="custom-file-upload">📂 Kies foto of maak foto</label>
+        <input type="file" id="fileInput" accept="image/*">
 
         <div id="resultContainer" class="result-box" style="display: none;">
             <div id="output"></div>
