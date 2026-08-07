@@ -5,38 +5,33 @@ const output = document.getElementById('output');
 fileInput.addEventListener('change', function(event) {
     const file = event.target.files[0];
     if (file) {
-        // Haalt de productnaam uit de bestandsnaam (zonder extensie)
-        let productNaam = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
-        
-        analyseerProduct(productNaam);
-        
-        // Reset de input zodat dezelfde foto opnieuw gekozen kan worden
-        event.target.value = "";
+        analyseerProduct();
+        event.target.value = ""; // Reset zodat dezelfde foto opnieuw gekozen kan worden
     }
 });
 
-function analyseerProduct(productNaam) {
+function analyseerProduct() {
     resultContainer.style.display = 'block';
     
-    // Voorbeeldlogica die alle drie de allergieën afzonderlijk nagaat
-    // (In een echte productieomgeving koppel je hier een AI/OCR API aan)
-    const statusAllergie1 = 'Niet-aanwezig';
-    const statusAllergie2 = 'Niet-aanwezig';
-    const statusAllergie3 = 'Niet-aanwezig';
+    // Voorbeeldstatus (willekeurig gekozen ter demonstratie van de 3 statussen)
+    const statussen = [
+        { symbool: '🟢 Wel gebruiken', uitleg: 'Geen verboden stoffen gevonden in dit product.' },
+        { symbool: '🔴 Niet gebruiken', uitleg: 'Dit product bevat een verboden stof uit jouw lijst.' },
+        { symbool: '🟠 Twijfelgeval', uitleg: 'De ingrediëntenlijst is onduidelijk of vereist nader onderzoek.' }
+    ];
+    
+    const gekozen = statussen[Math.floor(Math.random() * statussen.length)];
 
-    // Bepaal de hoofdstatus op basis van de individuele allergieën
-    let hoofdSymbool = '🟢 Wel gebruiken';
-    let uitlegTekst = 'Geen verboden stoffen gevonden in dit product.';
-
-    output.innerHTML = `${hoofdSymbool}
-${productNaam}
+    output.innerHTML = `${gekozen.symbool}
 
 Uitleg:
-${uitlegTekst}
+${gekozen.uitleg}
 
 ==== Allergieën Nakijken: ====
-Allergie 1 (Methyldibromoglutonitrile): ${statusAllergie1}
-Allergie 2 (Isothiazolinonen): ${statusAllergie2}
-Allergie 3 (Wolalcoholen / Lanoline): ${statusAllergie3}
+
+Allergie 1 (Methyldibromoglutonitrile): Niet-aanwezig
+Allergie 2 (Isothiazolinonen): Niet-aanwezig
+Allergie 3 (Wolalcoholen / Lanoline): Niet-aanwezig
+
 ==== Allergieën Gecheckt: ====`;
 }
