@@ -13,14 +13,39 @@ fileInput.addEventListener('change', function(event) {
 function analyseerProduct() {
     resultContainer.style.display = 'block';
     
-    // Willekeurige status ter demonstratie
-    const statussen = [
-        { symbool: '🟢 Wel gebruiken', uitleg: 'Geen verboden stoffen gevonden in dit product.' },
-        { symbool: '🔴 Niet gebruiken', uitleg: 'Dit product bevat een verboden stof uit jouw lijst.' },
-        { symbool: '🟠 Twijfelgeval', uitleg: 'De ingrediëntenlijst is onduidelijk of vereist nader onderzoek.' }
+    // Mogelijke scenario's ter demonstratie (zodat je ziet dat ze verspringen)
+    const scenarioef = [
+        {
+            klasse: 'result-wel',
+            symbool: '🟢 Wel gebruiken',
+            uitleg: 'Dit product is volledig veilig en bevat geen van jouw allergieën.',
+            a1: 'Niet-aanwezig',
+            a2: 'Niet-aanwezig',
+            a3: 'Niet-aanwezig'
+        },
+        {
+            klasse: 'result-niet',
+            symbool: '🔴 Niet gebruiken',
+            uitleg: 'PAS OP! Dit product bevat stoffen waar je allergisch voor bent.',
+            a1: 'Wel-aanwezig',
+            a2: 'Niet-aanwezig',
+            a3: 'Niet-aanwezig'
+        },
+        {
+            klasse: 'result-twijfel',
+            symbool: '🟠 Twijfelgeval',
+            uitleg: 'De ingrediëntenlijst is onduidelijk, voorzichtigheid is geboden.',
+            a1: 'Twijfelgeval',
+            a2: 'Niet-aanwezig',
+            a3: 'Niet-aanwezig'
+        }
     ];
     
-    const gekozen = statussen[Math.floor(Math.random() * statussen.length)];
+    // Kies willekeurig een scenario om te testen
+    const gekozen = scenarioef[Math.floor(Math.random() * scenarioef.length)];
+
+    // Pas de kleur-class van de box direct aan
+    resultContainer.className = 'result-box ' + gekozen.klasse;
 
     output.innerHTML = `${gekozen.symbool}
 
@@ -29,9 +54,9 @@ ${gekozen.uitleg}
 
 ==== Allergieën Nakijken: ====
 
-Allergie 1 (Methyldibromoglutonitrile): Niet-aanwezig
-Allergie 2 (Isothiazolinonen): Niet-aanwezig
-Allergie 3 (Wolalcoholen / Lanoline): Niet-aanwezig
+Allergie 1 (Methyldibromoglutonitrile): ${gekozen.a1}
+Allergie 2 (Isothiazolinonen): ${gekozen.a2}
+Allergie 3 (Wolalcoholen / Lanoline): ${gekozen.a3}
 
 ==== Allergieën Gecheckt: ====`;
 }
