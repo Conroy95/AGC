@@ -1,4 +1,3 @@
-/* Standaard CSS Reset en Layout */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -31,7 +30,13 @@ p {
     margin-bottom: 15px;
 }
 
-#fileInput {
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+input[type="file"] {
     display: none;
 }
 
@@ -50,14 +55,11 @@ p {
     background-color: #d4d4d4;
 }
 
-#previewContainer {
-    margin-top: 15px;
-}
-
 #imagePreview {
-    max-width: 100%;
+    max-width: 100px;
     height: auto;
     border: 1px solid #cccccc;
+    margin-bottom: 15px;
 }
 
 .result-box {
