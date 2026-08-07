@@ -1,30 +1,32 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AGC - Allergeen Gegevens Checker</title>
-    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Jouw gevraagde meta tags -->
     <link rel="icon" type="image/png" href="/fav/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/fav/favicon.svg" />
     <link rel="shortcut icon" href="/fav/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/fav/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="MyWebSitef" />
     <link rel="manifest" href="/fav/site.webmanifest" />
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div class="container">
         <h1>AGC - Product Checker</h1>
-        <p>Maak een foto van de ingrediëntenlijst of upload er een om te controleren.</p>
         
-        <div class="actions">
-            <input type="file" id="fileInput" accept="image/*" capture="environment" style="display: none;">
-            <button id="captureBtn">Maak / Upload Foto</button>
-        </div>
+        <!-- De input is nu expliciet zichtbaar gemaakt voor betere compatibiliteit -->
+        <label for="fileInput" class="custom-file-upload">
+            Maak een foto of kies bestand
+        </label>
+        <input type="file" id="fileInput" accept="image/*" capture="environment">
 
-        <div id="previewContainer" style="display: none;">
-            <img id="imagePreview" alt="Product voorbeeld">
-            <button id="checkBtn">Controleer Product</button>
+        <div id="previewContainer">
+            <img id="imagePreview" alt="Product voorbeeld" style="display:none;">
         </div>
 
         <div id="resultContainer" class="result-box" style="display: none;">
@@ -34,4 +36,4 @@
 
     <script src="js/script.js"></script>
 </body>
-</html>   
+</html>
