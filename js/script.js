@@ -5,13 +5,13 @@ const output = document.getElementById('output');
 fileInput.addEventListener('change', function(event) {
     const file = event.target.files[0];
     if (file) {
-        // Haal de productnaam uit de bestandsnaam (zonder extensie)
+        // Haal de productnaam uit de bestandsnaam
         let productNaam = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
         
         // Start de controle
         analyseerProduct(productNaam);
         
-        // Reset de input zodat dezelfde foto opnieuw gekozen kan worden
+        // Reset zodat je opnieuw kunt kiezen
         event.target.value = "";
     }
 });
@@ -19,6 +19,7 @@ fileInput.addEventListener('change', function(event) {
 function analyseerProduct(productNaam) {
     resultContainer.style.display = 'block';
     
+    // Willekeurige status voor demonstratie
     const statussen = [
         { symbool: '🟢 Wel gebruiken', statusTekst: 'Niet-aanwezig', uitleg: 'Geen verboden stoffen gevonden.' },
         { symbool: '🔴 Niet gebruiken', statusTekst: 'Wel-aanwezig', uitleg: 'Bevat een verboden stof uit jouw lijst.' },
@@ -28,7 +29,7 @@ function analyseerProduct(productNaam) {
     const willekeurig = statussen[Math.floor(Math.random() * statussen.length)];
 
     output.innerHTML = `${willekeurig.symbool}
-${productNaam}
+Product: ${productNaam}
 
 Uitleg:
 ${willekeurig.uitleg}
