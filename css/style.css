@@ -16,18 +16,14 @@ body {
     max-width: 800px;
     margin: 0 auto;
     padding: 20px;
-    border: 1px solid #cccccc;
+    border: 1px solid #b3dcff;
     background-color: #f9f9f9;
 }
 
 h1 {
     font-size: 24px;
     margin-bottom: 15px;
-    color: #000000;
-}
-
-p {
-    margin-bottom: 15px;
+    color: #00ad45; /* Donkergroen */
 }
 
 input[type="file"] {
@@ -36,24 +32,26 @@ input[type="file"] {
 
 .custom-file-upload {
     display: inline-block;
-    padding: 10px 15px;
-    background-color: #e0e0e0;
-    color: #333333;
-    border: 1px solid #adadad;
+    padding: 12px 20px;
+    background-color: #b3dcff; /* Lichtblauw */
+    color: #000000;
+    border: 1px solid #00ad45;
     cursor: pointer;
     text-align: center;
     font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
 }
 
 .custom-file-upload:hover {
-    background-color: #d4d4d4;
+    background-color: #5ecc62; /* Lichtgroen */
 }
 
 .result-box {
     margin-top: 20px;
     padding: 15px;
     background-color: #ffffff;
-    border: 1px solid #cccccc;
+    border: 2px solid #5ecc62; /* Lichtgroen rand */
     white-space: pre-line;
     font-family: monospace;
 }
