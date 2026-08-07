@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8">
+    <charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Allergieën Check</title>
+    <title>AGC - Allergeen Gegevens Checker</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <link rel="icon" type="image/png" href="/fav/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/fav/favicon.svg" />
     <link rel="shortcut icon" href="/fav/favicon.ico" />
@@ -15,28 +14,24 @@
 </head>
 <body>
     <div class="container">
-        <h1>Allergieën Check</h1>
-        <p>Maak een foto of kies een afbeelding van je etiket:</p>
+        <h1>AGC - Product Checker</h1>
+        <p>Maak een foto van de ingrediëntenlijst of upload er een om te controleren.</p>
         
-        <input type="file" id="imageInput" accept="image/*">
-        <br>
-        <button id="checkButton">Controleer Product</button>
-        
-        <div id="loading" class="hidden">
-            <p>🔄 Foto wordt geanalyseerd, even geduld...</p>
+        <div class="actions">
+            <input type="file" id="fileInput" accept="image/*" capture="environment" style="display: none;">
+            <button id="captureBtn">Maak / Upload Foto</button>
         </div>
 
-        <div id="result" class="hidden">
-            <pre id="outputText"></pre>
-            
-            <hr>
-            <details>
-                <summary>Bekijk gelezen tekst van de foto</summary>
-                <p id="rawText" style="font-size: 12px; color: #666;"></p>
-            </details>
+        <div id="previewContainer" style="display: none;">
+            <img id="imagePreview" alt="Product voorbeeld">
+            <button id="checkBtn">Controleer Product</button>
+        </div>
+
+        <div id="resultContainer" class="result-box" style="display: none;">
+            <div id="output"></div>
         </div>
     </div>
 
     <script src="js/script.js"></script>
 </body>
-</html>
+</html>   
