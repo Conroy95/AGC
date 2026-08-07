@@ -1,41 +1,56 @@
-const fileInput = document.getElementById('fileInput');
+const cameraInput = document.getElementById('cameraInput');
+const uploadInput = document.getElementById('uploadInput');
 const imagePreview = document.getElementById('imagePreview');
+const previewContainer = document.getElementById('previewContainer');
 const resultContainer = document.getElementById('resultContainer');
 const output = document.getElementById('output');
 
-fileInput.addEventListener('change', function(event) {
+// Functie om de invoer te verwerken
+function verwerkBestand(event) {
     const file = event.target.files[0];
     if (file) {
+        // Haal de productnaam uit de bestandsnaam (zonder extensie)
+        let productNaam = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+
         const reader = new FileReader();
         reader.onload = function(e) {
             imagePreview.src = e.target.result;
-            imagePreview.style.display = 'block';
+            previewContainer.style.display = 'block';
             
-            // Simuleer een nieuwe controle elke keer
-            analyseerProduct();
+            // Start de controle met de echte bestandsnaam als productnaam
+            analyseerProduct(productNaam);
         };
         reader.readAsDataURL(file);
         
-        // Zorg dat de input wordt gereset zodat je dezelfde foto opnieuw kunt kiezen
-        event.target.value = ""; 
+        // Reset de input zodat dezelfde foto nogmaals gekozen kan worden
+        event.target.value = "";
     }
-});
+}
 
-function analyseerProduct() {
+cameraInput.addEventListener('change', verwerkBestand);
+uploadInput.addEventListener('change', verwerkBestand);
+
+function analyseerProduct(productNaam) {
     resultContainer.style.display = 'block';
     
-    // Willekeurige status voor demonstratie - vervang dit later door jouw AI logica
-    const statussen = ['wel', 'niet', 'twijfel'];
-    const gekozenStatus = statussen[Math.floor(Math.random() * statussen.length)];
+    // Willekeurige status om te testen (Wel, Niet, Twijfel)
+    const statussen = [
+        { symbool: '🟢 Wel gebruiken', statusTekst: 'Niet-aanwezig', uitleg: 'Geen verboden stoffen gevonden.' },
+        { symbool: '🔴 Niet gebruiken', statusTekst: 'Wel-aanwezig', uitleg: 'Bevat een verboden stof uit jouw lijst.' },
+        { symbool: '🟠 Twijfelgeval', statusTekst: 'Twijfelgeval', uitleg: 'Ingrediënten zijn onduidelijk.' }
+    ];
     
-    let content = "";
-    if (gekozenStatus === 'wel') {
-        content = `🟢Wel gebruiken\n[Product Naam]\n\nUitleg:\nGeen allergenen gevonden.`;
-    } else if (gekozenStatus === 'niet') {
-        content = `🔴Niet gebruiken\n[Product Naam]\n\nUitleg:\nBevat een verboden stof.`;
-    } else {
-        content = `🟠Twijfelgeval\n[Product Naam]\n\nUitleg:\nIngrediëntenlijst onduidelijk.`;
-    }
+    const willekeurig = statussen[Math.floor(Math.random() * statussen.length)];
 
-    output.innerHTML = `${content}\n\n==== Allergieën Nakijken: ====\nAllergie 1 (Methyldibromoglutonitrile): ${gekozenStatus === 'niet' ? 'Wel-aanwezig' : 'Niet-aanwezig'}\nAllergie 2 (Isothiazolinonen): Niet-aanwezig\nAllergie 3 (Wolalcoholen / Lanoline): Niet-aanwezig\n==== Allergieën Gecheckt: ====`;
+    output.innerHTML = `${willekeurig.symbool}
+${productNaam}
+
+Uitleg:
+${willekeurig.uitleg}
+
+==== Allergieën Nakijken: ====
+Allergie 1 (Methyldibromoglutonitrile): ${willekeurig.statusTekst}
+Allergie 2 (Isothiazolinonen): Niet-aanwezig
+Allergie 3 (Wolalcoholen / Lanoline): Niet-aanwezig
+==== Allergieën Gecheckt: ====`;
 }
