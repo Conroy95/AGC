@@ -11,26 +11,25 @@ fileInput.addEventListener('change', function(event) {
             imagePreview.src = e.target.result;
             imagePreview.style.display = 'block';
             
-            // Hier zou de logica komen om de foto te analyseren
-            toonResultaatVoorbeeld();
+            // Hier zou de daadwerkelijke analyse plaatsvinden.
+            // Voor nu kies ik een willekeurige status om te tonen hoe het werkt:
+            toonResultaat('twijfel'); 
         };
         reader.readAsDataURL(file);
     }
 });
 
-function toonResultaatVoorbeeld() {
+function toonResultaat(status) {
     resultContainer.style.display = 'block';
-    output.innerHTML = `
-🔴Niet gebruiken
-[Voorbeeld Product]
+    let content = "";
 
-Uitleg:
-[Dit product bevat een verboden stof uit de lijst.]
+    if (status === 'wel') {
+        content = `🟢Wel gebruiken\n[Naam van het product]\n\nUitleg:\nGeen allergenen gevonden in de ingrediëntenlijst.`;
+    } else if (status === 'niet') {
+        content = `🔴Niet gebruiken\n[Naam van het product]\n\nUitleg:\nDit product bevat een stof uit jouw verboden lijst.`;
+    } else {
+        content = `🟠Twijfelgeval\n[Naam van het product]\n\nUitleg:\nDe ingrediëntenlijst is onduidelijk of bevat stoffen die nader onderzoek vereisen.`;
+    }
 
-==== Allergieën Nakijken: ====
-Allergie 1 (Methyldibromoglutonitrile): Wel-aanwezig.
-Allergie 2 (Isothiazolinonen): Niet-aanwezig.
-Allergie 3 (Wolalcoholen / Lanoline): Niet-aanwezig.
-==== Allergieën Gecheckt: ====
-    `;
+    output.innerHTML = `${content}\n\n==== Allergieën Nakijken: ====\nAllergie 1 (Methyldibromoglutonitrile): [Status]\nAllergie 2 (Isothiazolinonen): [Status]\nAllergie 3 (Wolalcoholen / Lanoline): [Status]\n==== Allergieën Gecheckt: ====`;
 }
